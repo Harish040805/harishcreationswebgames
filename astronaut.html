@@ -5,208 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ASTRONAUT GAME</title>
   <style>
-    :root {
-      --bg: #07090e;
-      --text: #e2e8f0;
-      --muted: #64748b;
-      --accent: #38bdf8;
-      --danger: #f43f5e;
-      --panel: rgba(10, 14, 23, 0.78);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overflow: hidden;
-      height: 100vh;
-      width: 100vw;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: background-color 1.2s ease;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Minimalist HUD */
-    #hud {
-      position: absolute;
-      top: 28px;
-      left: 36px;
-      right: 36px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    #hud.visible {
-      opacity: 1;
-    }
-
-    .stat-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .center-hud {
-      align-items: center;
-      text-align: center;
-    }
-
-    .label {
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .value {
-      font-size: 22px;
-      font-weight: 300;
-      letter-spacing: 0.08em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    #planet-name {
-      font-size: 16px;
-      font-weight: 400;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      transition: color 0.8s ease;
-    }
-
-    #planet-condition {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.12em;
-    }
-
-    .o2-bar-container {
-      width: 170px;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    #o2-bar {
-      width: 100%;
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.1s linear, background-color 0.3s ease;
-    }
-
-    /* Warp Flash Effect */
-    #warp-flash {
-      position: absolute;
-      inset: 0;
-      background: #ffffff;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.6s ease-out;
-    }
-
-    /* Overlay Screens */
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: var(--panel);
-      backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
-
-    .overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    h1 {
-      font-size: 40px;
-      font-weight: 200;
-      letter-spacing: 0.35em;
-      margin-bottom: 12px;
-      padding-left: 0.35em;
-    }
-
-    p.subtitle {
-      color: var(--muted);
-      font-size: 14px;
-      letter-spacing: 0.08em;
-      margin-bottom: 36px;
-      max-width: 420px;
-      line-height: 1.6;
-    }
-
-    .controls-hint {
-      display: flex;
-      gap: 24px;
-      margin-bottom: 40px;
-      font-size: 12px;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-    }
-
-    .key {
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 4px 10px;
-      border-radius: 4px;
-      color: var(--text);
-      margin-right: 6px;
-    }
-
-    button {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 14px 36px;
-      font-size: 13px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: 2px;
-      transition: all 0.25s ease;
-    }
-
-    button:hover {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-    }
-
-    .summary-stats {
-      display: flex;
-      gap: 48px;
-      margin: 20px 0 36px;
-    }
-
-    .summary-val {
-      font-size: 36px;
-      font-weight: 200;
-      color: var(--accent);
-      margin-top: 4px;
-    }
+    :root { --bg: #07090e; --text: #e2e8f0; --muted: #64748b; --accent: #38bdf8; --danger: #f43f5e; --panel: rgba(10, 14, 23, 0.78); }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body { background-color: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow: hidden; height: 100vh; width: 100vw;
+      display: flex; justify-content: center; align-items: center; transition: background-color 1.2s ease; }
+    canvas { display: block; width: 100%; height: 100%; }
+    #hud { position: absolute; top: 28px; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+    #hud.visible { opacity: 1; }
+    .stat-group { display: flex; flex-direction: column; gap: 6px; }
+    .center-hud { align-items: center; text-align: center; }
+    .label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+    .value { font-size: 22px; font-weight: 300; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+    #planet-name { font-size: 16px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; transition: color 0.8s ease; }
+    #planet-condition { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; }
+    .o2-bar-container { width: 170px; height: 4px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; overflow: hidden; }
+    #o2-bar { width: 100%; height: 100%; background: var(--accent); transition: width 0.1s linear, background-color 0.3s ease; }
+    #warp-flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; pointer-events: none; transition: opacity 0.6s ease-out; }
+    .overlay { position: absolute; inset: 0; background: var(--panel); backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      transition: opacity 0.35s ease, visibility 0.35s ease; }
+    .overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    h1 { font-size: 40px; font-weight: 200; letter-spacing: 0.35em; margin-bottom: 12px; padding-left: 0.35em; }
+    p.subtitle { color: var(--muted); font-size: 14px; letter-spacing: 0.08em; margin-bottom: 36px; max-width: 420px; line-height: 1.6; }
+    .controls-hint { display: flex; gap: 24px; margin-bottom: 40px; font-size: 12px; color: var(--muted); letter-spacing: 0.1em; }
+    .key { border: 1px solid rgba(255, 255, 255, 0.2); padding: 4px 10px; border-radius: 4px; color: var(--text); margin-right: 6px; }
+    button { background: transparent; color: var(--text); border: 1px solid rgba(255, 255, 255, 0.3); padding: 14px 36px; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; cursor: pointer; 
+            border-radius: 2px; transition: all 0.25s ease; }
+    button:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .summary-stats { display: flex; gap: 48px; margin: 20px 0 36px; }
+    .summary-val { font-size: 36px; font-weight: 200; color: var(--accent); margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -267,7 +93,6 @@
     const gameoverReason = document.getElementById('gameover-reason');
     const finalScore = document.getElementById('final-score');
     const finalPlanets = document.getElementById('final-planets');
-
     let width, height;
     function resize() {
       width = canvas.width = window.innerWidth;
@@ -275,7 +100,6 @@
     }
     window.addEventListener('resize', resize);
     resize();
-
     const PLANETS = [
       {
         name: "LUNA-IV",
@@ -343,10 +167,7 @@
         o2Drain: 0.062
       }
     ];
-
     const CANISTERS_PER_PLANET = 5;
-
-    // Input Tracking
     const keys = {};
     window.addEventListener('keydown', e => {
       keys[e.code] = true;
@@ -354,20 +175,16 @@
     window.addEventListener('keyup', e => {
       keys[e.code] = false;
     });
-
-    // Game State
     let gameActive = false;
     let totalScore = 0;
     let sectorScore = 0;
     let planetIndex = 0;
     let oxygen = 100;
-
     let stars = [];
     let particles = [];
     let debris = [];
     let canister = null;
     let portal = null;
-
     const player = {
       x: 0,
       y: 0,
@@ -378,7 +195,6 @@
       thrustPower: 0.15,
       maxSpeed: 6.2
     };
-
     function getCurrentPlanet() {
       const base = PLANETS[planetIndex % PLANETS.length];
       const loopMultiplier = Math.floor(planetIndex / PLANETS.length);
@@ -388,7 +204,6 @@
         debrisSpeed: base.debrisSpeed + loopMultiplier * 0.4
       };
     }
-
     function initStars() {
       stars = [];
       for (let i = 0; i < 120; i++) {
@@ -401,7 +216,6 @@
         });
       }
     }
-
     function spawnCanister() {
       const margin = 90;
       canister = {
@@ -411,7 +225,6 @@
         pulse: 0
       };
     }
-
     function spawnPortal() {
       canister = null;
       portal = {
@@ -424,13 +237,11 @@
       scoreDisplay.textContent = "ENTER PORTAL";
       scoreDisplay.style.color = "#a855f7";
     }
-
     function spawnDebris() {
       const planet = getCurrentPlanet();
       const side = Math.floor(Math.random() * 4);
       let x, y, vx, vy;
       const speed = planet.debrisSpeed + Math.random() * 1.2;
-
       if (side === 0) {
         x = Math.random() * width;
         y = -30;
@@ -452,7 +263,6 @@
         vx = speed;
         vy = (Math.random() - 0.5) * 2;
       }
-
       debris.push({
         x,
         y,
@@ -463,21 +273,16 @@
         spin: (Math.random() - 0.5) * 0.05
       });
     }
-
     function emitParticle(x, y, vx, vy, color, life = 30) {
       particles.push({ x, y, vx, vy, color, life, maxLife: life });
     }
-
     function loadPlanet(index) {
       planetIndex = index;
       sectorScore = 0;
       portal = null;
       debris = [];
-
       const planet = getCurrentPlanet();
       document.body.style.backgroundColor = planet.bg;
-
-      // Update HUD
       const sectorNum = String(planetIndex + 1).padStart(2, '0');
       sectorLabel.textContent = `Sector ${sectorNum}`;
       planetNameEl.textContent = planet.name;
@@ -486,37 +291,28 @@
       portalProgressLabel.textContent = "Portal Charge";
       scoreDisplay.textContent = `0 / ${CANISTERS_PER_PLANET}`;
       scoreDisplay.style.color = "var(--text)";
-
-      // Reset astronaut away from center wormhole
       player.x = width * 0.2;
       player.y = height * 0.5;
       player.vx = 0.5;
       player.vy = 0;
-
-      // Refill partial oxygen on arrival
       oxygen = Math.min(100, oxygen + 35);
-
       spawnCanister();
       for (let i = 0; i < planet.debrisCount; i++) {
         spawnDebris();
       }
     }
-
     function triggerWarp() {
       warpFlash.style.opacity = '0.75';
       setTimeout(() => {
         warpFlash.style.opacity = '0';
       }, 80);
-
       for (let i = 0; i < 40; i++) {
         const a = Math.random() * Math.PI * 2;
         const s = Math.random() * 6 + 2;
         emitParticle(portal.x, portal.y, Math.cos(a) * s, Math.sin(a) * s, '#c084fc', 35);
       }
-
       loadPlanet(planetIndex + 1);
     }
-
     function startGame() {
       totalScore = 0;
       oxygen = 100;
@@ -524,13 +320,11 @@
       o2Bar.style.width = '100%';
       o2Bar.style.backgroundColor = 'var(--accent)';
       loadPlanet(0);
-
       startScreen.classList.add('hidden');
       gameoverScreen.classList.add('hidden');
       hud.classList.add('visible');
       gameActive = true;
     }
-
     function endGame(reason) {
       gameActive = false;
       hud.classList.remove('visible');
@@ -538,20 +332,17 @@
       finalPlanets.textContent = planetIndex + 1;
       finalScore.textContent = totalScore;
       gameoverScreen.classList.remove('hidden');
-
       for (let i = 0; i < 35; i++) {
         const a = Math.random() * Math.PI * 2;
         const s = Math.random() * 4 + 1;
         emitParticle(player.x, player.y, Math.cos(a) * s, Math.sin(a) * s, '#f43f5e', 45);
       }
     }
-
     function update() {
       stars.forEach(s => {
         s.x -= s.speed;
         if (s.x < 0) s.x = width;
       });
-
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
@@ -559,12 +350,8 @@
         p.life--;
         if (p.life <= 0) particles.splice(i, 1);
       }
-
       if (!gameActive) return;
-
       const planet = getCurrentPlanet();
-
-      // Oxygen Depletion
       oxygen -= planet.o2Drain;
       if (oxygen <= 0) {
         oxygen = 0;
@@ -573,12 +360,8 @@
       }
       o2Bar.style.width = `${oxygen}%`;
       o2Bar.style.backgroundColor = oxygen < 25 ? 'var(--danger)' : 'var(--accent)';
-
-      // Planetary Environmental Forces (Gravity / Solar Wind)
       player.vy += planet.gravityY;
       player.vx += planet.windX;
-
-      // Thruster Controls
       if (keys['ArrowUp'] || keys['KeyW']) {
         player.vy -= player.thrustPower;
         emitParticle(player.x, player.y + 12, (Math.random() - 0.5) * 1.5, 2 + Math.random() * 2, '#94a3b8', 20);
@@ -595,8 +378,6 @@
         player.vx += player.thrustPower;
         emitParticle(player.x - 12, player.y, -2 - Math.random() * 2, (Math.random() - 0.5) * 1.5, '#94a3b8', 20);
       }
-
-      // Space drag & speed cap
       player.vx *= 0.992;
       player.vy *= 0.992;
       const speed = Math.hypot(player.vx, player.vy);
@@ -604,18 +385,13 @@
         player.vx = (player.vx / speed) * player.maxSpeed;
         player.vy = (player.vy / speed) * player.maxSpeed;
       }
-
-      // Update Position & Screen Wrap
       player.x += player.vx;
       player.y += player.vy;
       player.angle = player.vx * 0.06;
-
       if (player.x < -player.radius) player.x = width + player.radius;
       if (player.x > width + player.radius) player.x = -player.radius;
       if (player.y < -player.radius) player.y = height + player.radius;
       if (player.y > height + player.radius) player.y = -player.radius;
-
-      // Canister Collection
       if (canister) {
         canister.pulse += 0.06;
         const dist = Math.hypot(player.x - canister.x, player.y - canister.y);
@@ -623,12 +399,10 @@
           totalScore++;
           sectorScore++;
           oxygen = Math.min(100, oxygen + 26);
-
           for (let i = 0; i < 15; i++) {
             const a = Math.random() * Math.PI * 2;
             emitParticle(canister.x, canister.y, Math.cos(a) * 2.5, Math.sin(a) * 2.5, '#38bdf8', 25);
           }
-
           if (sectorScore >= CANISTERS_PER_PLANET) {
             spawnPortal();
           } else {
@@ -637,52 +411,40 @@
           }
         }
       }
-
-      // Wormhole Portal Interaction
       if (portal) {
         portal.angle += 0.04;
         const dist = Math.hypot(player.x - portal.x, player.y - portal.y);
-
         if (dist < 140) {
           player.vx += (portal.x - player.x) * 0.0015;
           player.vy += (portal.y - player.y) * 0.0015;
         }
-
         if (dist < player.radius + portal.radius * 0.7) {
           triggerWarp();
           return;
         }
       }
-
-      // Update Debris
       for (let i = debris.length - 1; i >= 0; i--) {
         const d = debris[i];
         d.x += d.vx;
         d.y += d.vy;
         d.angle += d.spin;
-
         const dist = Math.hypot(player.x - d.x, player.y - d.y);
         if (dist < player.radius + d.size * 0.75) {
           endGame('HULL BREACHED');
           return;
         }
-
         if (d.x < -80 || d.x > width + 80 || d.y < -80 || d.y > height + 80) {
           debris.splice(i, 1);
           spawnDebris();
         }
       }
     }
-
     function drawPlanetBackdrop() {
       const planet = getCurrentPlanet();
       const px = width * 0.78;
       const py = height * 0.72;
       const r = Math.min(width, height) * 0.28;
-
       ctx.save();
-
-      // Subtle Planet Sphere
       const grad = ctx.createRadialGradient(px - r * 0.3, py - r * 0.3, r * 0.1, px, py, r);
       grad.addColorStop(0, planet.planetColor);
       grad.addColorStop(1, "rgba(0,0,0,0)");
@@ -690,62 +452,42 @@
       ctx.beginPath();
       ctx.arc(px, py, r, 0, Math.PI * 2);
       ctx.fill();
-
-      // Minimalist Orbital Ring
       ctx.strokeStyle = planet.ringColor;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.ellipse(px, py, r * 1.55, r * 0.35, -0.25, 0, Math.PI * 2);
       ctx.stroke();
-
       ctx.restore();
     }
-
     function drawAstronaut(x, y, angle) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle);
-
-      // Jetpack
       ctx.fillStyle = '#64748b';
       ctx.fillRect(-11, -8, 5, 16);
-
-      // Suit
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath();
       ctx.roundRect(-8, -12, 16, 24, 8);
       ctx.fill();
-
-      // Visor
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
       ctx.roundRect(-4, -9, 10, 8, 4);
       ctx.fill();
-
-      // Visor Reflection
       ctx.fillStyle = '#38bdf8';
       ctx.beginPath();
       ctx.arc(3, -6, 1.5, 0, Math.PI * 2);
       ctx.fill();
-
       ctx.restore();
     }
-
     function draw() {
       ctx.clearRect(0, 0, width, height);
-
-      // Background Planet Silhouette
       drawPlanetBackdrop();
-
-      // Stars
       stars.forEach(s => {
         ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
         ctx.fill();
       });
-
-      // Particles
       particles.forEach(p => {
         ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
         ctx.fillStyle = p.color;
@@ -754,11 +496,8 @@
         ctx.fill();
       });
       ctx.globalAlpha = 1;
-
       if (gameActive) {
         const planet = getCurrentPlanet();
-
-        // Draw Wormhole Portal
         if (portal) {
           ctx.save();
           ctx.translate(portal.x, portal.y);
@@ -767,11 +506,9 @@
           ctx.shadowColor = '#a855f7';
           ctx.strokeStyle = '#c084fc';
           ctx.lineWidth = 2;
-
           ctx.beginPath();
           ctx.arc(0, 0, portal.radius, 0, Math.PI * 1.5);
           ctx.stroke();
-
           ctx.rotate(-portal.angle * 2);
           ctx.strokeStyle = '#38bdf8';
           ctx.beginPath();
@@ -779,8 +516,6 @@
           ctx.stroke();
           ctx.restore();
         }
-
-        // Draw Oxygen Canister
         if (canister) {
           const glow = Math.sin(canister.pulse) * 4 + 12;
           ctx.save();
@@ -791,15 +526,12 @@
           ctx.beginPath();
           ctx.arc(canister.x, canister.y, canister.radius, 0, Math.PI * 2);
           ctx.stroke();
-
           ctx.fillStyle = '#e0f2fe';
           ctx.beginPath();
           ctx.arc(canister.x, canister.y, 4, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
-
-        // Draw Debris
         debris.forEach(d => {
           ctx.save();
           ctx.translate(d.x, d.y);
@@ -808,7 +540,6 @@
           ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-
           const sides = 5;
           for (let i = 0; i < sides; i++) {
             const theta = (i / sides) * Math.PI * 2;
@@ -816,26 +547,21 @@
             if (i === 0) ctx.moveTo(Math.cos(theta) * r, Math.sin(theta) * r);
             else ctx.lineTo(Math.cos(theta) * r, Math.sin(theta) * r);
           }
-
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
           ctx.restore();
         });
-
         drawAstronaut(player.x, player.y, player.angle);
       }
     }
-
     function loop() {
       update();
       draw();
       requestAnimationFrame(loop);
     }
-
     document.getElementById('start-btn').addEventListener('click', startGame);
     document.getElementById('restart-btn').addEventListener('click', startGame);
-
     initStars();
     loop();
   </script>
