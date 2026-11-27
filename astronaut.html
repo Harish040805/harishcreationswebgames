@@ -434,10 +434,16 @@
       ctx.rotate(angle);
       ctx.fillStyle = '#64748b';
       ctx.fillRect(-11, -8, 5, 16);
+      ctx.shadowColor = '#000000';
+      ctx.shadowBlur = 12;
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath();
       ctx.roundRect(-8, -12, 16, 24, 8);
       ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
       ctx.roundRect(-4, -9, 10, 8, 4);
@@ -470,11 +476,15 @@
         if (portal) {
           ctx.save();
           ctx.translate(portal.x, portal.y);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+          ctx.beginPath();
+          ctx.arc(0, 0, portal.radius + 6, 0, Math.PI * 2);
+          ctx.fill();
           ctx.rotate(portal.angle);
           ctx.shadowBlur = 20;
           ctx.shadowColor = '#a855f7';
-          ctx.strokeStyle = '#c084fc';
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#d8b4fe';
+          ctx.lineWidth = 4;
           ctx.beginPath();
           ctx.arc(0, 0, portal.radius, 0, Math.PI * 1.5);
           ctx.stroke();
@@ -505,9 +515,11 @@
           ctx.save();
           ctx.translate(d.x, d.y);
           ctx.rotate(d.angle);
-          ctx.strokeStyle = planet.debrisColor;
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+          ctx.lineWidth = 2.5;
+          ctx.shadowColor = '#000000';
+          ctx.shadowBlur = 8;
           ctx.beginPath();
           const sides = 5;
           for (let i = 0; i < sides; i++) {
