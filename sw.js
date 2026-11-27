@@ -7,6 +7,7 @@ self.addEventListener('install', event => {
         './',
         './index.html',
         './archeryarena/archeryarena.html',
+        './astronaut/astronaut.html',
         './birdshootinggame/birdshootinggame.html',
         './bitlife/bitlife.html',
         './boardshooter/boardshooter.html',
