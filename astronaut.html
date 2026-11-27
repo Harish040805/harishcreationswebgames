@@ -100,73 +100,30 @@
     }
     window.addEventListener('resize', resize);
     resize();
-    const PLANETS = [
-      {
-        name: "LUNA-IV",
-        condition: "Standard Zero-G",
-        bg: "#07090e",
-        planetColor: "#1e293b",
-        ringColor: "rgba(148, 163, 184, 0.15)",
-        debrisColor: "#f59e0b",
-        gravityY: 0,
-        windX: 0,
-        debrisCount: 4,
-        debrisSpeed: 1.4,
-        o2Drain: 0.042
-      },
-      {
-        name: "ARES PRIME",
-        condition: "Low Downward Gravity",
-        bg: "#120808",
-        planetColor: "#451a1a",
-        ringColor: "rgba(248, 113, 113, 0.18)",
-        debrisColor: "#fb7185",
-        gravityY: 0.022,
-        windX: 0,
-        debrisCount: 5,
-        debrisSpeed: 1.7,
-        o2Drain: 0.045
-      },
-      {
-        name: "ZEPHYRUS",
-        condition: "Solar Wind Drift",
-        bg: "#061114",
-        planetColor: "#134e4a",
-        ringColor: "rgba(45, 212, 191, 0.18)",
-        debrisColor: "#2dd4bf",
-        gravityY: 0,
-        windX: -0.025,
-        debrisCount: 6,
-        debrisSpeed: 1.9,
-        o2Drain: 0.048
-      },
-      {
-        name: "TITANIX",
-        condition: "Dense Debris Belt",
-        bg: "#110d06",
-        planetColor: "#422006",
-        ringColor: "rgba(251, 191, 36, 0.18)",
-        debrisColor: "#facc15",
-        gravityY: 0.012,
-        windX: 0.015,
-        debrisCount: 8,
-        debrisSpeed: 2.1,
-        o2Drain: 0.05
-      },
-      {
-        name: "CHRONOS",
-        condition: "Cryo Atmosphere (High O₂ Drain)",
-        bg: "#090717",
-        planetColor: "#2e1065",
-        ringColor: "rgba(167, 139, 250, 0.2)",
-        debrisColor: "#c084fc",
-        gravityY: -0.018,
-        windX: 0,
-        debrisCount: 7,
-        debrisSpeed: 2.4,
-        o2Drain: 0.062
-      }
-    ];
+    const nm = ["LUNA-IV", "ARES PRIME", "ZEPHYRUS", "TITANIX", "CHRONOS", "ALBA-IX", "AZUREA", "NEPTUNIA", "VIOLA-V", "AMETHYST", "VERDANT", "SYLVAN", "SOLARIS", "AURELIA", "IGNIS", "CRIMSONIA", "ROSEA", "TERRANA"];
+    const cn = ["Standard Zero-G", "Low Downward Gravity", "Solar Wind Drift", "Dense Debris Belt", "Cryo Atmosphere", "Glacial Glare", "High Altitude Breeze", "Deep Ocean Pull", "Ionized Drift", "Gravity Well", "Bio-Spore Drift", "Dense Canopy Wind", "Solar Flare Heat", "Golden Dust Storm", "Thermal Updraft", "Magma Gravity", "Nebula Haze", "Sandalwood Silt"];
+    const bg = ["#18181b", "#f8fafc", "#bae6fd", "#0c4a6e", "#2e1065", "#581c87", "#bef264", "#14532d", "#fef08a", "#eab308", "#ea580c", "#991b1b", "#dc2626", "#f472b6", "#0d9488", "#78350f", "#6b7280", "#d6c7a9"];
+    const pc = ["#27272a", "#cbd5e1", "#38bdf8", "#0369a1", "#4c1d95", "#7e22ce", "#65a30d", "#166534", "#ca8a04", "#a16207", "#9a3412", "#7f1d1d", "#991b1b", "#db2777", "#115e59", "#451a03", "#374151", "#a8987a"];
+    const rc = ["rgba(161, 161, 170, 0.2)", "rgba(15, 23, 42, 0.15)", "rgba(2, 132, 199, 0.2)", "rgba(125, 211, 252, 0.2)", "rgba(167, 139, 250, 0.2)", "rgba(216, 180, 254, 0.2)", "rgba(63, 98, 18, 0.2)", "rgba(134, 239, 172, 0.2)", "rgba(161, 98, 7, 0.2)", "rgba(254, 240, 138, 0.25)", "rgba(253, 186, 116, 0.2)", "rgba(252, 165, 165, 0.2)", "rgba(254, 202, 202, 0.2)", "rgba(131, 24, 67, 0.2)", "rgba(94, 234, 212, 0.2)", "rgba(253, 230, 138, 0.2)", "rgba(209, 213, 219, 0.2)", "rgba(68, 64, 60, 0.2)"];
+    const dc = ["#f59e0b", "#0f172a", "#0284c7", "#38bdf8", "#c084fc", "#e879f9", "#365314", "#4ade80", "#854d0e", "#fef08a", "#ffedd5", "#fca5a5", "#fee2e2", "#831843", "#2dd4bf", "#fbbf24", "#f3f4f6", "#44403c"];
+    const gy = [0, 0.008, -0.01, 0.025, -0.018, 0.015, 0, 0.014, -0.012, 0.02, -0.022, 0.026, 0.018, -0.008, 0.005, 0.016, 0.01, 0.012];
+    const wx = [0, 0.01, -0.022, 0.012, 0, -0.015, 0.02, -0.012, 0.025, -0.018, 0.015, -0.01, 0.022, -0.02, 0.018, -0.014, 0.008, -0.016];
+    const dCt = [4, 5, 5, 6, 7, 6, 5, 6, 7, 8, 7, 8, 7, 5, 6, 8, 5, 6];
+    const dSp = [1.4, 1.5, 1.6, 1.8, 2.2, 2.0, 1.7, 1.9, 2.1, 2.3, 2.0, 2.4, 2.2, 1.6, 1.8, 2.1, 1.5, 1.7];
+    const o2 = [0.042, 0.044, 0.045, 0.048, 0.06, 0.052, 0.044, 0.047, 0.055, 0.058, 0.05, 0.056, 0.054, 0.043, 0.046, 0.052, 0.044, 0.048];
+    const PLANETS = nm.map((n, i) => ({
+      name: n,
+      condition: cn[i],
+      bg: bg[i],
+      planetColor: pc[i],
+      ringColor: rc[i],
+      debrisColor: dc[i],
+      gravityY: gy[i],
+      windX: wx[i],
+      debrisCount: dCt[i],
+      debrisSpeed: dSp[i],
+      o2Drain: o2[i]
+    }));
     const CANISTERS_PER_PLANET = 5;
     const keys = {};
     window.addEventListener('keydown', e => {
@@ -179,6 +136,7 @@
     let totalScore = 0;
     let sectorScore = 0;
     let planetIndex = 0;
+    let planetOrder = [];
     let oxygen = 100;
     let stars = [];
     let particles = [];
@@ -195,15 +153,24 @@
       thrustPower: 0.15,
       maxSpeed: 6.2
     };
+    function shufflePlanets() {
+      planetOrder = Array.from({ length: PLANETS.length }, (_, i) => i);
+      for (let i = planetOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [planetOrder[i], planetOrder[j]] = [planetOrder[j], planetOrder[i]];
+      }
+    }
     function getCurrentPlanet() {
-      const base = PLANETS[planetIndex % PLANETS.length];
+      if (planetOrder.length === 0) shufflePlanets();
+      const idx = planetOrder[planetIndex % PLANETS.length];
+      const base = PLANETS[idx];
       const loopMultiplier = Math.floor(planetIndex / PLANETS.length);
       return {
         ...base,
         debrisCount: base.debrisCount + loopMultiplier * 2,
         debrisSpeed: base.debrisSpeed + loopMultiplier * 0.4
       };
-    }
+    }    
     function initStars() {
       stars = [];
       for (let i = 0; i < 120; i++) {
@@ -315,6 +282,8 @@
     }
     function startGame() {
       totalScore = 0;
+      planetIndex = 0;
+      shufflePlanets();
       oxygen = 100;
       particles = [];
       o2Bar.style.width = '100%';
