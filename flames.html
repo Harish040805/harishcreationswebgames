@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLAMES GAME</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ff758c, #ff7eb3, #ff91af, #ff0090, #ffffff);
+      --card-bg: #FFFFFF66;
+      --primary: #e83e8c;
+      --primary-hover: #d63384;
+      --primary-soft: #fff0f6;
+      --border-pink: #f8bbd0;
+      --text-dark: #3a1c2b;
+      --text-muted: #8a5a70;
+      --shadow: 0 12px 32px rgba(232, 62, 140, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 0; min-height: 100vh; background: var(--bg-gradient); display: flex; align-items: center; justify-content: center; padding: 20px; color: var(--text-dark); font-family: sans-serif; color: white; background-size: 400% 400%; animation: loveGradient 12s ease infinite; }
+    @keyframes loveGradient {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+    .container { width: 100%; max-width: 480px; background: var(--card-bg); border: 2px solid var(--border-pink); border-radius: 24px; padding: 32px 28px; box-shadow: var(--shadow); text-align: center; }
+    .badge { display: inline-block; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 0.78rem; letter-spacing: 1.5px; padding: 6px 14px; border-radius: 999px; margin-bottom: 12px; border: 1px solid var(--border-pink); }
+    h1 { font-size: 2rem; color: var(--primary); letter-spacing: 3px; margin-bottom: 6px; }
+    .subtitle { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px; }
+    .input-group { text-align: left; margin-bottom: 16px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+    input[type="text"] { width: 100%; padding: 12px 14px; border: 2px solid var(--border-pink); border-radius: 12px; font-size: 1rem; color: var(--text-dark); background: #fffafb; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(232, 62, 140, 0.12); background: #ffffff; }
+    .options { display: flex; gap: 10px; margin-bottom: 20px; text-align: left; }
+    .options select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-pink); border-radius: 10px; background: var(--primary-soft); color: var(--text-dark); font-size: 0.85rem; font-weight: 600; outline: none; cursor: pointer; }
+    .btn-row { display: flex; gap: 10px; }
+    button { flex: 1; padding: 13px 18px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.12s, background 0.2s; }
+    button:active { transform: scale(0.98); }
+    .btn-play { background: var(--primary); color: #ffffff; box-shadow: 0 6px 16px rgba(232, 62, 140, 0.28); }
+    .btn-play:hover { background: var(--primary-hover); }
+    .btn-reset { flex: 0.45; background: var(--primary-soft); color: var(--primary); border: 1.5px solid var(--border-pink); }
+    .btn-reset:hover { background: #ffe3ec; }
+    .flames-letters { display: flex; justify-content: center; gap: 8px; margin-top: 26px; }
+    .letter-box { width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--border-pink); background: #ffffff; color: var(--primary); font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; transition: all 0.25s ease; }
+    .letter-box.eliminated { background: #f9edf2; color: #cba3b5; border-color: #f1d4e0; text-decoration: line-through; transform: scale(0.92); }
+    .letter-box.winner { background: var(--primary); color: #ffffff; border-color: var(--primary); transform: scale(1.12); box-shadow: 0 6px 18px rgba(232, 62, 140, 0.35); }
+    .result-card { margin-top: 22px; padding: 18px; border-radius: 16px; background: var(--primary-soft); border: 1.5px solid var(--border-pink); display: none; }
+    .result-card.show { display: block; animation: fadeIn 0.3s ease; }
+    .result-title { font-size: 1.45rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .result-details { font-size: 0.86rem; color: var(--text-muted); line-height: 1.5; }
+    .error { color: #d63384; font-size: 0.85rem; font-weight: 600; margin-top: 12px; display: none; }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">❤️ HARISH CREATIONS 🩷</span>
+    <h1>❤️‍🔥 FLAMES 🪽</h1>
+    <p class="subtitle">Enter two names to discover your connection</p>
+    <div class="input-group">
+      <label for="name1"></label>
+      <input type="text" id="name1" placeholder="👤 First Name (She ♀️)" autocomplete="off" />
+    </div>
+    <div class="input-group">
+      <label for="name2"></label>
+      <input type="text" id="name2" placeholder="👤 Second Name (He ♂️)" autocomplete="off" />
+    </div>
+    <div class="options">
+      <select id="cancelMode" title="Cancellation rule">
+        <option value="pairs">Cancel in Pairs (Standard)</option>
+        <option value="all">Cancel All Shared Copies</option>
+      </select>
+      <select id="sMeaning" title="Meaning of S">
+        <option value="Siblings">S = Siblings</option>
+        <option value="Soulmates">S = Soulmates</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button class="btn-play" id="playBtn">❤️‍🔥 Check FLAMES</button>
+      <button class="btn-reset" id="resetBtn">🔄 Reset</button>
+    </div>
+    <p class="error" id="errorMsg">Please enter valid letters for both names.</p>
+    <div class="flames-letters" id="letterRow">
+      <div class="letter-box" data-letter="F">F</div>
+      <div class="letter-box" data-letter="L">L</div>
+      <div class="letter-box" data-letter="A">A</div>
+      <div class="letter-box" data-letter="M">M</div>
+      <div class="letter-box" data-letter="E">E</div>
+      <div class="letter-box" data-letter="S">S</div>
+    </div>
+    <div class="result-card" id="resultCard">
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-details" id="resultDetails"></div>
+    </div>
+  </div>
+  <script>
+    const name1Input = document.getElementById("name1");
+    const name2Input = document.getElementById("name2");
+    const cancelModeSelect = document.getElementById("cancelMode");
+    const sMeaningSelect = document.getElementById("sMeaning");
+    const playBtn = document.getElementById("playBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const resultCard = document.getElementById("resultCard");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultDetails = document.getElementById("resultDetails");
+    const letterBoxes = document.querySelectorAll(".letter-box");
+    const cleanName = (str) => str.toLowerCase().replace(/[^a-z]/g, "");
+    function countRemainingLetters(raw1, raw2, mode) {
+      const arr1 = cleanName(raw1).split("");
+      const arr2 = cleanName(raw2).split("");
+      if (mode === "all") {
+        const set1 = new Set(arr1);
+        const set2 = new Set(arr2);
+        const rem1 = arr1.filter((ch) => !set2.has(ch));
+        const rem2 = arr2.filter((ch) => !set1.has(ch));
+        return {
+          count: rem1.length + rem2.length,
+          leftover: [...rem1, ...rem2].join("").toUpperCase()
+        };
+      }
+      const copy2 = [...arr2];
+      const rem1 = [];
+      for (const ch of arr1) {
+        const matchIndex = copy2.indexOf(ch);
+        if (matchIndex !== -1) {
+          copy2.splice(matchIndex, 1);
+        } else {
+          rem1.push(ch);
+        }
+      }
+      return {
+        count: rem1.length + copy2.length,
+        leftover: [...rem1, ...copy2].join("").toUpperCase()
+      };
+    }
+    function computeFlames(count) {
+      const flames = ["F", "L", "A", "M", "E", "S"];
+      const eliminatedOrder = [];
+      if (count === 0) {
+        return { winner: "S", eliminatedOrder: ["F", "L", "A", "M", "E"] };
+      }
+      let index = 0;
+      while (flames.length > 1) {
+        index = (index + count - 1) % flames.length;
+        eliminatedOrder.push(flames[index]);
+        flames.splice(index, 1);
+      }
+      return { winner: flames[0], eliminatedOrder };
+    }
+    function playGame() {
+      const n1 = name1Input.value.trim();
+      const n2 = name2Input.value.trim();
+      if (!cleanName(n1) || !cleanName(n2)) {
+        errorMsg.style.display = "block";
+        resultCard.classList.remove("show");
+        return;
+      }
+      errorMsg.style.display = "none";
+      const meanings = {
+        F: "🫂 Friends",
+        L: "💞 Lovers",
+        A: "🤗 Affection",
+        M: "💍 Marriage",
+        E: "👿 Enemies",
+        S: `👫🏻 ${sMeaningSelect.value}`
+      };
+      const { count, leftover } = countRemainingLetters(n1, n2, cancelModeSelect.value);
+      const { winner, eliminatedOrder } = computeFlames(count);
+      letterBoxes.forEach((box) => {
+        const letter = box.dataset.letter;
+        box.classList.remove("eliminated", "winner");
+        if (letter === winner) {
+          box.classList.add("winner");
+        } else if (eliminatedOrder.includes(letter)) {
+          box.classList.add("eliminated");
+        }
+      });
+      resultTitle.textContent = `${winner} — ${meanings[winner]}`;
+      resultDetails.innerHTML =
+        `Remaining letters count: <strong>${count}</strong>` +
+        (leftover ? ` (${leftover})` : " (All letters matched!)") +
+        `<br>Elimination order: ${eliminatedOrder.join(" → ")}`;
+      resultCard.classList.add("show");
+    }
+    function resetGame() {
+      name1Input.value = "";
+      name2Input.value = "";
+      errorMsg.style.display = "none";
+      resultCard.classList.remove("show");
+      letterBoxes.forEach((box) => box.classList.remove("eliminated", "winner"));
+      name1Input.focus();
+    }
+    playBtn.addEventListener("click", playGame);
+    resetBtn.addEventListener("click", resetGame);
+    [name1Input, name2Input].forEach((input) => {
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") playGame();
+      });
+    });
+  </script>
+</body>
+</html>
