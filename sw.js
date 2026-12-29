@@ -16,6 +16,7 @@ self.addEventListener('install', event => {
         './echoesofthevault/echoesofthevault.html',
         './excitonium/excitonium.html',
         './fortcapture/fortcapture.html',
+        './flames/flames.html',
         './hackedwindow/hackedwindow.html',
         './laserplaneshoot/laserplaneshoot.html',
         './peeonthehole/peeonthehole.html',
